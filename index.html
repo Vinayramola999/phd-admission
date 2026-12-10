@@ -198,7 +198,7 @@
         
     
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="phd/css/phd.css?v=20261211">
+    <link rel="stylesheet" href="phd/css/phd.css?v=20261212">
         
     
             
@@ -1483,7 +1483,8 @@
                             <a href="#phd-eligibility" class="phd-btn phd-btn--primary phd-cap-cta">Start Your PhD Journey <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
                             <span class="phd-cap-hint"><span class="phd-mouse"><i></i></span>Scroll to explore</span>
             </div>
-    <div class="phd-cap" data-from="0.32" data-to="0.56">
+    <div class="phd-cap phd-cap--calc" data-from="0.32" data-to="0.56">
+        <div class="phd-cap-copy">
         <span class="phd-cap-kicker">Beyond the clinic</span>
         
         <p class="phd-cap-title">
@@ -1495,6 +1496,83 @@
                                     <li style="--c: 1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg>Teaching</li>
                                     <li style="--c: 2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v5a5 5 0 0 0 10 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg>Healthcare careers</li>
                             </ul>
+        </div>
+        <!-- Scholarship value calculator. Total = years x (stipend + tuition + top-ups) x INR per AUD.
+             Default figures are filled in here so they read correctly before / without JS; live maths: phd/js/phd-calc.js -->
+        <div class="phd-calc" data-phd-calc role="group" aria-labelledby="phd-calc-title">
+            <div class="phd-calc-top">
+                <p class="phd-calc-title" id="phd-calc-title">What a funded PhD can be worth</p>
+                <p class="phd-calc-sub">International student in Australia. Edit the figures.</p>
+                <span class="phd-calc-total" data-out="tot">₹2.02 Cr</span>
+                <span class="phd-calc-note">total value over <span data-out="yrs">3.5</span> years</span>
+                <span class="phd-calc-sr" data-out="say" aria-live="polite"></span>
+                <div class="phd-calc-bar" aria-hidden="true">
+                    <i class="phd-calc-bar--stp" data-bar="stp" style="width: 47.06%"></i>
+                    <i class="phd-calc-bar--tui" data-bar="tui" style="width: 52.94%"></i>
+                    <i class="phd-calc-bar--ext" data-bar="ext" style="width: 0%"></i>
+                </div>
+                <dl class="phd-calc-parts">
+                    <div class="phd-calc-part--stp">
+                        <dt>Stipend</dt>
+                        <dd data-out="stp">₹95.2 lakh</dd>
+                    </div>
+                    <div class="phd-calc-part--tui">
+                        <dt>Tuition</dt>
+                        <dd data-out="tui">₹1.07 Cr</dd>
+                    </div>
+                    <div class="phd-calc-part--ext">
+                        <dt>Top-ups</dt>
+                        <dd data-out="ext">₹0.0 lakh</dd>
+                    </div>
+                </dl>
+            </div>
+            <div class="phd-calc-body">
+                <div class="phd-calc-rows">
+                    <div class="phd-calc-row" style="--r: 0">
+                        <label for="phd-calc-yrs">Years funded</label>
+                        <div class="phd-calc-step">
+                            <button type="button" data-step="-1" aria-label="Fewer years">&minus;</button>
+                            <input id="phd-calc-yrs" type="number" inputmode="decimal" data-in="yrs"
+                                min="2" max="5" step="0.5" value="3.5">
+                            <button type="button" data-step="1" aria-label="More years">+</button>
+                        </div>
+                    </div>
+                    <div class="phd-calc-row" style="--r: 1">
+                        <label for="phd-calc-stp">Living stipend</label>
+                        <div class="phd-calc-field">
+                            <span>AUD</span>
+                            <input id="phd-calc-stp" type="number" inputmode="decimal" data-in="stp" min="0" step="500" value="40000">
+                            <span>/ yr</span>
+                        </div>
+                    </div>
+                    <div class="phd-calc-row" style="--r: 2">
+                        <label for="phd-calc-tui">Tuition waived</label>
+                        <div class="phd-calc-field">
+                            <span>AUD</span>
+                            <input id="phd-calc-tui" type="number" inputmode="decimal" data-in="tui" min="0" step="500" value="45000">
+                            <span>/ yr</span>
+                        </div>
+                    </div>
+                    <div class="phd-calc-row" style="--r: 3">
+                        <label for="phd-calc-ext">Top-ups</label>
+                        <div class="phd-calc-field">
+                            <span>AUD</span>
+                            <input id="phd-calc-ext" type="number" inputmode="decimal" data-in="ext" min="0" step="500" value="0">
+                            <span>/ yr</span>
+                        </div>
+                    </div>
+                    <div class="phd-calc-row" style="--r: 4">
+                        <label for="phd-calc-fx">Exchange rate</label>
+                        <div class="phd-calc-field">
+                            <span>₹</span>
+                            <input id="phd-calc-fx" type="number" inputmode="decimal" data-in="fx" min="0" step="0.5" value="68">
+                            <span>per AUD</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="phd-calc-fine">Estimate only. Stipends are around AUD 39,500 to 40,690 a year at several universities; figures vary by university and year. Scholarships are competitive and not guaranteed.</p>
+            </div>
+        </div>
                             </div>
     <div class="phd-cap" data-from="0.66" data-to="0.88">
         <span class="phd-cap-kicker">Higher Degree by Research</span>
@@ -3689,6 +3767,7 @@
         <script src="phd/js/phd-hero.js"></script>
         <script src="phd/js/phd-sections.js"></script>
         <script src="phd/js/phd-earth.js"></script>
+        <script src="phd/js/phd-calc.js"></script>
     <script>
     function toggleFooterDropdown(header) {
         const content = header.nextElementSibling;
